@@ -4,6 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>马歇尔芨诺研究院 - HP菌数据库</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
         /* 基础样式 */
         :root {
@@ -21,7 +22,7 @@
         }
 
         body {
-            font-family: 'Helvetica Neue', Arial, sans-serif;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             line-height: 1.6;
             color: #333;
             background-color: #f8f9fa;
@@ -36,6 +37,8 @@
             top: 10px;
             right: 20px;
             z-index: 1000;
+            display: flex;
+            gap: 5px;
         }
 
         .lang-switcher button {
@@ -46,12 +49,13 @@
             padding: 5px 10px;
             font-size: 0.8rem;
             background-color: rgba(0,0,0,0.3);
-            border-radius: 3px;
-            margin-left: 5px;
+            border-radius: 20px;
+            transition: all 0.3s;
         }
 
         .lang-switcher button:hover {
             background-color: rgba(0,0,0,0.5);
+            transform: translateY(-2px);
         }
 
         /* 页眉 */
@@ -64,10 +68,27 @@
             align-items: center;
             position: relative;
             z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
         }
 
         .logo-container img {
             height: 50px;
+            margin-right: 15px;
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            font-weight: bold;
+            font-size: 20px;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.16);
         }
 
         nav ul {
@@ -76,7 +97,7 @@
         }
 
         nav li {
-            margin-left: 1.5rem;
+            margin: 0 1rem;
         }
 
         nav a {
@@ -84,11 +105,67 @@
             text-decoration: none;
             font-weight: 500;
             padding: 0.5rem 0;
-            transition: color 0.3s;
+            transition: all 0.3s;
+            position: relative;
         }
 
         nav a:hover {
             color: var(--secondary-color);
+        }
+
+        nav a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary-color);
+            transition: width 0.3s;
+        }
+
+        nav a:hover::after {
+            width: 100%;
+        }
+
+        /* 用户操作区域 */
+        .user-actions {
+            display: flex;
+            gap: 10px;
+            margin-left: 2rem;
+        }
+
+        .user-actions .btn {
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            background-color: rgba(255,255,255,0.15);
+            border-radius: 20px;
+            transition: all 0.3s;
+        }
+
+        .user-actions .btn:hover {
+            background-color: rgba(255,255,255,0.25);
+            transform: translateY(-2px);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+        }
+
+        .user-avatar {
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #3498db, #2c3e50);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 16px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.2);
         }
 
         /* 背景滚动 */
@@ -111,9 +188,8 @@
             background-size: cover;
             background-position: center;
             opacity: 0;
-            animation: slideAnimation 9s infinite;
+            animation: slideAnimation 12s infinite;
         }
-
         .slide:nth-child(1) {
             background:
                     linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
@@ -166,9 +242,6 @@
             margin: 0 auto;
             position: relative;
             z-index: 10;
-            background-color: rgba(255, 255, 255, 0.95);
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
             margin-top: 1rem;
             margin-bottom: 2rem;
         }
@@ -176,177 +249,357 @@
         /* 按钮样式 */
         .btn {
             display: inline-block;
-            padding: 0.8rem 1.5rem;
-            background-color: var(--secondary-color);
+            padding: 0.8rem 1.8rem;
+            background: linear-gradient(135deg, var(--secondary-color), #2980b9);
             color: white;
             border: none;
-            border-radius: 4px;
+            border-radius: 30px;
             cursor: pointer;
             font-size: 1rem;
-            font-weight: 500;
-            transition: background-color 0.3s;
+            font-weight: 600;
+            transition: all 0.3s;
             text-decoration: none;
             text-align: center;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
         }
 
         .btn:hover {
-            background-color: #2980b9;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 8px rgba(0,0,0,0.15);
         }
 
         .btn-small {
-            padding: 0.5rem 1rem;
+            padding: 0.5rem 1.2rem;
             font-size: 0.9rem;
+            border-radius: 20px;
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--secondary-color);
+            color: var(--secondary-color);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--secondary-color);
+            color: white;
+        }
+
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.8);
+            z-index: 2000;
+            justify-content: center;
+            align-items: center;
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2.5rem;
+            border-radius: 12px;
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+            animation: modalFade 0.4s;
+        }
+
+        @keyframes modalFade {
+            from {
+                opacity: 0;
+                transform: translateY(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #777;
+            transition: color 0.3s;
+        }
+
+        .close-modal:hover {
+            color: var(--accent-color);
+        }
+
+        .modal-header {
+            margin-bottom: 1.8rem;
+            text-align: center;
+        }
+
+        .modal-header h2 {
+            color: var(--primary-color);
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input,
+        .form-group select,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.9rem;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background-color: #f9f9f9;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus,
+        .form-group textarea:focus {
+            border-color: var(--secondary-color);
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+        }
+
+        .code-input {
+            display: flex;
+            gap: 10px;
+        }
+
+        .code-input input {
+            flex: 1;
+        }
+
+        .form-footer {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .form-footer a {
+            color: var(--secondary-color);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .form-footer a:hover {
+            text-decoration: underline;
         }
 
         /* 首页特定样式 */
         .hero {
             text-align: center;
-            padding: 3rem 0;
+            padding: 5rem 0 3rem;
+            color: white;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.5);
         }
 
         .hero h1 {
-            font-size: 2.5rem;
-            margin-bottom: 1rem;
-            color: var(--primary-color);
+            font-size: 3rem;
+            margin-bottom: 1.2rem;
+            color: white;
         }
 
         .hero p {
             font-size: 1.2rem;
+            line-height: 1.5;
             margin-bottom: 2rem;
-            color: var(--dark-color);
+            max-width: 780px;
+            margin-left: auto;
+            margin-right: auto;
+            color: rgba(255,255,255,0.9);
         }
 
         .cta-buttons {
             display: flex;
             justify-content: center;
-            gap: 1rem;
+            gap: 1.5rem;
         }
 
         .features {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.8rem;
             margin-top: 3rem;
         }
 
         .feature {
-            background-color: white;
-            padding: 1.5rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            transition: transform 0.3s;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 1.8rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s;
+            text-align: center;
+            border: 1px solid rgba(0,0,0,0.05);
+            height: 100%; /* 确保高度一致 */
+            display: flex;
+            flex-direction: column;
         }
 
         .feature:hover {
-            transform: translateY(-5px);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1.2rem;
         }
 
         .feature h2 {
-            color: var(--secondary-color);
-            margin-bottom: 1rem;
+            color: var(--primary-color);
+            margin-bottom: 1.2rem;
+            font-size: 1.4rem;
+        }
+
+        .feature p {
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+        }
+
+        .feature .btn {
+            font-size: 0.9rem;
+            padding: 0.7rem 1.5rem;
         }
 
         /* 搜索页面样式 */
         .search-section {
-            max-width: 800px;
+            max-width: 900px;
             margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
         }
 
         .search-section h1 {
             text-align: center;
             margin-bottom: 2rem;
             color: var(--primary-color);
+            font-size: 1.8rem;
         }
 
         #search-form {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1.5rem;
-            background-color: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            gap: 1.8rem;
+            padding: 1.5rem;
         }
 
         .form-group {
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
         }
 
         .form-group label {
             display: block;
-            margin-bottom: 0.5rem;
-            font-weight: 500;
+            margin-bottom: 0.7rem;
+            font-weight: 600;
+            color: var(--primary-color);
         }
 
         .form-group select,
         .form-group input {
             width: 100%;
-            padding: 0.8rem;
+            padding: 0.9rem;
             border: 1px solid #ddd;
-            border-radius: 4px;
+            border-radius: 8px;
             font-size: 1rem;
+            background-color: #f9f9f9;
         }
 
         /* 结果页面样式 */
         .results-summary {
             margin-bottom: 2rem;
-            padding-bottom: 1rem;
+            padding-bottom: 1.5rem;
             border-bottom: 1px solid #eee;
         }
 
         .filter-tags {
             display: flex;
             flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-top: 1rem;
+            gap: 0.7rem;
+            margin-top: 1.2rem;
         }
 
         .tag {
-            background-color: var(--secondary-color);
+            background: linear-gradient(135deg, var(--secondary-color), #2980b9);
             color: white;
-            padding: 0.3rem 0.8rem;
+            padding: 0.4rem 1rem;
             border-radius: 20px;
             font-size: 0.9rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
         }
 
         .results-container {
             display: grid;
             grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-            gap: 1.5rem;
+            gap: 1.8rem;
             margin-bottom: 3rem;
         }
 
         .strain-card {
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            padding: 1.5rem;
-            transition: transform 0.3s;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            padding: 1.8rem;
+            transition: all 0.4s;
+            border: 1px solid rgba(0,0,0,0.05);
         }
 
         .strain-card:hover {
-            transform: translateY(-3px);
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.12);
         }
 
         .strain-card h3 {
             color: var(--primary-color);
-            margin-bottom: 1rem;
-            padding-bottom: 0.5rem;
+            margin-bottom: 1.2rem;
+            padding-bottom: 0.8rem;
             border-bottom: 1px solid #eee;
+            font-size: 1.2rem;
         }
 
         .strain-details p {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.7rem;
+            display: flex;
+        }
+
+        .strain-details strong {
+            width: 120px;
+            display: inline-block;
+            color: #555;
         }
 
         .action-buttons {
             display: flex;
-            gap: 0.5rem;
-            margin-top: 1rem;
+            gap: 0.8rem;
+            margin-top: 1.5rem;
         }
 
         .visualization {
             margin-top: 3rem;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
         }
 
         .chart-placeholder,
@@ -359,7 +612,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 1rem 0;
+            margin: 1.2rem 0;
             color: #777;
         }
 
@@ -368,12 +621,23 @@
         }
 
         .literature-list li {
-            margin-bottom: 0.8rem;
+            margin-bottom: 0.9rem;
+            padding-left: 1.2rem;
+            position: relative;
+        }
+
+        .literature-list li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-size: 1.2rem;
         }
 
         .literature-list a {
             color: var(--secondary-color);
             text-decoration: none;
+            font-weight: 500;
         }
 
         .literature-list a:hover {
@@ -384,17 +648,17 @@
         .upload-area {
             text-align: center;
             margin-bottom: 3rem;
-            padding: 2rem;
-            background-color: white;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            padding: 2.5rem;
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
         }
 
         .upload-box {
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 1rem;
+            gap: 1.2rem;
             margin: 2rem 0;
         }
 
@@ -404,36 +668,38 @@
 
         #file-name {
             color: #777;
+            font-style: italic;
         }
 
         #analyze-btn {
-            margin-top: 1rem;
+            margin-top: 1.5rem;
         }
 
         .analysis-results {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            background: rgba(255, 255, 255, 0.92);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
         }
 
         .result-cards {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 1.5rem;
+            gap: 1.8rem;
             margin: 2rem 0;
         }
 
         .result-card {
             background-color: #f8f9fa;
-            padding: 1.5rem;
-            border-radius: 8px;
+            padding: 1.8rem;
+            border-radius: 12px;
             border-left: 4px solid var(--secondary-color);
         }
 
         .result-card h3 {
             color: var(--primary-color);
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
+            font-size: 1.2rem;
         }
 
         .result-card ul {
@@ -441,7 +707,7 @@
         }
 
         .result-card li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.7rem;
         }
 
         .full-report {
@@ -449,16 +715,30 @@
         }
 
         /* 联系页面样式 */
+        .contact-section {
+            max-width: 900px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 2.5rem;
+            border-radius: 12px;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+        }
+
         .contact-info {
-            background-color: white;
-            padding: 2rem;
-            border-radius: 8px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
-            margin-bottom: 2rem;
+            padding: 1.5rem 0;
         }
 
         .contact-info p {
-            margin-bottom: 1rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-info i {
+            color: var(--secondary-color);
+            font-size: 1.2rem;
+            margin-right: 12px;
+            min-width: 24px;
         }
 
         /* 页脚 */
@@ -468,13 +748,14 @@
             width: 100%;
             background-color: var(--primary-color);
             color: white;
-            padding: 2rem;
+            padding: 0.0001rem 2rem 0rem;
+            z-index: 50;
         }
 
         .footer-content {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 2rem;
+            gap: 0.0001rem;
             max-width: 1200px;
             margin: 0 auto;
         }
@@ -482,8 +763,16 @@
         .about-us h3,
         .contact-info h3,
         .links h3 {
-            margin-bottom: 1rem;
+            margin-bottom: 1.5rem;
             color: var(--secondary-color);
+            font-size: 1.3rem;
+            padding-bottom: 0.8rem;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+        }
+
+        .about-us p {
+            color: rgba(255,255,255,0.85);
+            line-height: 1.7;
         }
 
         .links ul {
@@ -491,41 +780,59 @@
         }
 
         .links li {
-            margin-bottom: 0.5rem;
+            margin-bottom: 0.8rem;
+        }
+        .links-container {
+             display: flex;
+            gap: 20px; /* 控制列间距 */
         }
 
+        .links-column {
+            flex: 1;
+            min-width: 0;
+        }
         .links a {
-            color: var(--light-color);
+            color: rgba(255,255,255,0.85);
             text-decoration: none;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
         }
 
         .links a:hover {
-            text-decoration: underline;
+            color: var(--secondary-color);
+            transform: translateX(5px);
+        }
+
+        .links a i {
+            margin-right: 8px;
+            font-size: 0.9rem;
         }
 
         .copyright {
             text-align: center;
-            margin-top: 2rem;
-            padding-top: 1rem;
+            margin-top: 3rem;
+            padding-top: 1.5rem;
             border-top: 1px solid rgba(255, 255, 255, 0.1);
             color: rgba(255, 255, 255, 0.7);
             font-size: 0.9rem;
         }
 
         /* 响应式设计 */
-        @media (max-width: 768px) {
+        @media (max-width: 992px) {
             header {
                 flex-direction: column;
                 text-align: center;
             }
 
             nav ul {
-                margin-top: 1rem;
+                margin-top: 1.5rem;
                 justify-content: center;
+                flex-wrap: wrap;
             }
 
             nav li {
-                margin: 0 0.5rem;
+                margin: 0.5rem;
             }
 
             .cta-buttons {
@@ -535,6 +842,33 @@
 
             .action-buttons {
                 flex-direction: column;
+            }
+
+            .user-actions {
+                margin: 1rem auto 0;
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 3rem 0 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .features {
+                grid-template-columns: 1fr;
+            }
+
+            .search-section, .contact-section, .visualization {
+                padding: 1.5rem;
             }
         }
     </style>
@@ -550,9 +884,7 @@
 <!-- 导航栏 -->
 <header>
     <div class="logo-container">
-        <div style="background-color: #3498db; color: white; padding: 10px; border-radius: 5px; font-weight: bold; font-size: 20px;">
-            MGR Institute
-        </div>
+        <div class="logo-text">MGR Institute</div>
     </div>
     <nav>
         <ul>
@@ -562,6 +894,21 @@
             <li><a href="#contact" data-key="contact">联系我们</a></li>
         </ul>
     </nav>
+
+    <!-- 用户操作区域 -->
+    <div class="user-actions">
+        <div id="user-info" style="display: none;">
+            <div class="user-info">
+                <div class="user-avatar" id="user-avatar">U</div>
+                <span id="username-display">用户</span>
+                <button id="logout-btn" class="btn btn-small">退出</button>
+            </div>
+        </div>
+        <div id="login-buttons">
+            <button id="login-btn" class="btn btn-small">登录</button>
+            <button id="register-btn" class="btn btn-small">注册</button>
+        </div>
+    </div>
 </header>
 
 <!-- 滚动背景 -->
@@ -581,29 +928,107 @@
     <div class="footer-content">
         <div class="about-us">
             <h3 data-key="about_us">关于我们</h3>
-            <p>The Marshall Genoimage Research Institute was established in Hong Kong by Jiying Technology Co., Limited (an international medical AI innovation company incubated by Hong Kong Science Park) in collaboration with Professor Barry J. Marshall, winner of the 2005 Nobel Prize in Physiology or Medicine, and his team. The institute focuses on artificial intelligence and medicine, pioneering a healthier future.</p>
+            <p>The Marshall Genoimage Research Institute was established in Hong Kong by Jiying Technology Co.,&nbsp;Limited (an international medical AI innovation company incubated by Hong Kong Science Park) in collaboration with Professor Barry J.&nbsp;Marshall, winner of the 2005 Nobel Prize in Physiology or Medicine, and his team. The institute focuses on artificial intelligence and medicine, pioneering a healthier future.</p>
         </div>
 
         <div class="contact-info">
             <h3 data-key="contact_us">联系我们</h3>
-            <p data-key="email">郵箱：genoimage@genoimage.com</p>
-            <p data-key="address">地址：Rm. 27, Space 109B-113, ITC, 1/F, 5W, Science & Technlogy Ave., Shatin, N.T., HKSAR</p>
+            <p><i class="fas fa-envelope"></i> genoimage@genoimage.com</p>
+            <p><i class="fas fa-map-marker-alt"></i> Rm. 27, Space 109B-113, ITC, 1/F, 5W, Science & Technlogy Ave., Shatin, N.T., HKSAR</p>
         </div>
 
         <div class="links">
             <h3 data-key="links">友情链接</h3>
-            <ul>
-                <li><a href="https://www.genoimage.cn/" target="_blank">芨影商城</a></li>
-                <li><a href="https://www.genoimage.com/" target="_blank">芨影官网</a></li>
-                <li><a href="https://nstec.genoimage.com/" target="_blank">香港國際計算科學工程協會</a></li>
-            </ul>
+            <div class="links-container">
+                <ul class="links-column">
+                    <li><a href="https://www.genoimage.cn/" target="_blank"><i class="fas fa-external-link-alt"></i> 芨影科技</a></li>
+                    <li><a href="https://www.uwa.edu.au/" target="_blank"><i class="fas fa-external-link-alt"></i> 西澳大学</a></li>
+                    <li><a href="https://www.polyu.edu.hk/" target="_blank"><i class="fas fa-external-link-alt"></i> 香港理工大学</a></li>
+                </ul>
+                <ul class="links-column">
+                    <li><a href="https://www.ncbi.nlm.nih.gov/" target="_blank"><i class="fas fa-external-link-alt"></i> NCBI数据库</a></li>
+                    <li><a href="https://www.ncmi.cn/" target="_blank"><i class="fas fa-external-link-alt"></i> 国家人口健康科学数据中心</a></li>
+                    <li><a href="https://www.phsciencedata.cn/Share/index.jsp" target="_blank"><i class="fas fa-external-link-alt"></i> 公共卫生科学数据中心</a></li>
+                </ul>
+                <ul class="links-column">
+                    <li><a href="https://www.fda.gov/" target="_blank"><i class="fas fa-external-link-alt"></i> 美国FDA</a></li>
+                </ul>
+            </div>
         </div>
     </div>
-
     <div class="copyright">
         <p>Copyright 2024 马歇尔芨诺研究院</p>
     </div>
 </footer>
+
+
+
+<!-- 登录模态框 -->
+<div id="login-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-header">
+            <h2>登录 HP 数据库平台</h2>
+        </div>
+        <form id="login-form">
+            <div class="form-group">
+                <label for="login-email">邮箱</label>
+                <input type="email" id="login-email" required placeholder="请输入您的邮箱">
+            </div>
+            <div class="form-group">
+                <label for="login-password">密码</label>
+                <input type="password" id="login-password" required placeholder="请输入密码">
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">登录</button>
+            <div class="form-footer">
+                <p>还没有账号？ <a href="#" id="show-register">立即注册</a></p>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- 注册模态框 -->
+<div id="register-modal" class="modal">
+    <div class="modal-content">
+        <span class="close-modal">&times;</span>
+        <div class="modal-header">
+            <h2>注册 HP 数据库账户</h2>
+        </div>
+        <form id="register-form">
+            <div class="form-group">
+                <label for="register-name">姓名</label>
+                <input type="text" id="register-name" required placeholder="请输入您的姓名">
+            </div>
+            <div class="form-group">
+                <label for="register-organization">单位信息</label>
+                <input type="text" id="register-organization" required placeholder="请输入您的单位">
+            </div>
+            <div class="form-group">
+                <label for="register-research">研究方向</label>
+                <input type="text" id="register-research" required placeholder="请输入您的研究方向">
+            </div>
+            <div class="form-group">
+                <label for="register-email">邮箱</label>
+                <input type="email" id="register-email" required placeholder="请输入您的邮箱">
+            </div>
+            <div class="form-group">
+                <label for="register-password">密码</label>
+                <input type="password" id="register-password" required placeholder="设置密码（至少6位）">
+            </div>
+            <div class="form-group">
+                <label for="verification-code">验证码</label>
+                <div class="code-input">
+                    <input type="text" id="verification-code" required placeholder="请输入验证码">
+                    <button type="button" id="send-code-btn" class="btn">发送验证码</button>
+                </div>
+            </div>
+            <button type="submit" class="btn" style="width: 100%;">注册</button>
+            <div class="form-footer">
+                <p>已有账号？ <a href="#" id="show-login">立即登录</a></p>
+            </div>
+        </form>
+    </div>
+</div>
 
 <script>
     // 多语言支持
@@ -619,7 +1044,7 @@
             'address': "地址",
             'links': "友情链接",
             'welcome': "欢迎访问HP菌数据库平台",
-            'subtitle': "全球领先的幽门螺杆菌研究数据库与智能分析平台",
+            'subtitle': "2005年诺贝尔生理与医学奖巴里.马歇尔教授主导，马歇尔芨诺研究院，芨影科技联合开发，马歇尔传染病研究与培训中心、香港理工大学马歇尔微生物医学研究中心等多家机构支持的，全球领先的幽门螺杆菌研究数据库与智能分析平台",
             'start_search': "开始搜索",
             'custom_analysis': "定制分析",
             'feature1_title': "复杂条件查询",
@@ -628,6 +1053,8 @@
             'feature2_desc': "深入探索基因注释、蛋白质功能与3D结构",
             'feature3_title': "耐药性趋势分析",
             'feature3_desc': "可视化耐药性流行趋势与地理分布",
+            'feature4_title': "NCBI前沿研究",
+            'feature4_desc': "访问全球最大生物医学文献数据库",
             'smart_search': "智能搜索",
             'country': "国家",
             'city': "城市",
@@ -685,7 +1112,8 @@
             'database_comparison': "数据库比对结果",
             'report_placeholder': "[详细的比对报告将显示在这里]",
             'download_report': "下载完整报告",
-            'map_placeholder': "[地图将显示在这里]"
+            'map_placeholder': "[地图将显示在这里]",
+            'access_ncbi': "访问NCBI数据库"
         },
         'zh-TW': {
             'home': "首頁",
@@ -698,7 +1126,7 @@
             'address': "地址",
             'links': "友情鏈接",
             'welcome': "歡迎訪問HP菌數據庫平台",
-            'subtitle': "全球領先的幽門螺桿菌研究數據庫與智能分析平台",
+            'subtitle': "2005年諾貝爾生理與醫學獎巴里·馬歇爾教授主導，馬歇爾芨諾研究院，芨影科技聯合開發，馬歇爾傳染病研究與培訓中心、香港理工大學馬歇爾微生物醫學研究中心等多家機構支持的，全球領先的幽門螺桿菌研究數據庫與智能分析平台",
             'start_search': "開始搜索",
             'custom_analysis': "定制分析",
             'feature1_title': "複雜條件查詢",
@@ -707,6 +1135,8 @@
             'feature2_desc': "深入探索基因註釋、蛋白質功能與3D結構",
             'feature3_title': "耐藥性趨勢分析",
             'feature3_desc': "可視化耐藥性流行趨勢與地理分佈",
+            'feature4_title': "NCBI前沿研究",
+            'feature4_desc': "訪問全球最大生物醫學文獻數據庫",
             'smart_search': "智能搜索",
             'country': "國家",
             'city': "城市",
@@ -764,7 +1194,8 @@
             'database_comparison': "數據庫比對結果",
             'report_placeholder': "[詳細的比對報告將顯示在這裡]",
             'download_report': "下載完整報告",
-            'map_placeholder': "[地圖將顯示在這裡]"
+            'map_placeholder': "[地圖將顯示在這裡]",
+            'access_ncbi': "訪問NCBI數據庫"
         },
         'en': {
             'home': "Home",
@@ -777,7 +1208,7 @@
             'address': "Address",
             'links': "Links",
             'welcome': "Welcome to HP Bacteria Database Platform",
-            'subtitle': "World's Leading H. pylori Research Database and Intelligent Analysis Platform",
+            'subtitle': "World-leading H. pylori research database and AI platform. Led by Nobel Laureate Prof. Barry Marshall (2005). Co-developed with support from Marshall Infectious Disease Research Center and PolyU Marshall Centre.",
             'start_search': "Start Search",
             'custom_analysis': "Custom Analysis",
             'feature1_title': "Complex Condition Query",
@@ -786,6 +1217,8 @@
             'feature2_desc': "In-depth exploration of gene annotation, protein function and 3D structure",
             'feature3_title': "Drug Resistance Trend Analysis",
             'feature3_desc': "Visualization of drug resistance trends and geographical distribution",
+            'feature4_title': "NCBI Research Portal",
+            'feature4_desc': "Access the world's largest biomedical literature database",
             'smart_search': "Smart Search",
             'country': "Country",
             'city': "City",
@@ -843,7 +1276,8 @@
             'database_comparison': "Database Comparison Results",
             'report_placeholder': "[Detailed comparison report will be displayed here]",
             'download_report': "Download Full Report",
-            'map_placeholder': "[Map will be displayed here]"
+            'map_placeholder': "[Map will be displayed here]",
+            'access_ncbi': "Access NCBI Database"
         }
     };
 
@@ -859,6 +1293,9 @@
     // 当前语言
     let currentLang = 'zh-CN';
 
+    // 当前登录用户
+    let currentUser = null;
+
     // 初始化
     document.addEventListener('DOMContentLoaded', function() {
         // 初始化语言
@@ -867,6 +1304,9 @@
             currentLang = savedLang;
         }
         loadLanguage(currentLang);
+
+        // 检查登录状态
+        checkLoginStatus();
 
         // 语言切换按钮事件
         document.querySelectorAll('.lang-switcher button').forEach(button => {
@@ -884,6 +1324,13 @@
             link.addEventListener('click', function(e) {
                 e.preventDefault();
                 const target = this.getAttribute('href');
+
+                // 检查登录状态（搜索和分析需要登录）
+                if ((target === '#search' || target === '#analysis') && !currentUser) {
+                    showLoginModal();
+                    return;
+                }
+
                 window.location.hash = target;
                 renderPage();
             });
@@ -900,6 +1347,13 @@
         if (searchForm) {
             searchForm.addEventListener('submit', function(e) {
                 e.preventDefault();
+
+                // 检查登录状态
+                if (!currentUser) {
+                    showLoginModal();
+                    return;
+                }
+
                 window.location.hash = '#results';
                 renderPage();
             });
@@ -919,6 +1373,12 @@
         const analyzeBtn = document.getElementById('analyze-btn');
         if (analyzeBtn) {
             analyzeBtn.addEventListener('click', function() {
+                // 检查登录状态
+                if (!currentUser) {
+                    showLoginModal();
+                    return;
+                }
+
                 // 模拟分析过程
                 const originalText = this.textContent;
                 this.textContent = translate('analyzing', currentLang) + '...';
@@ -931,6 +1391,65 @@
                 }, 2000);
             });
         }
+
+        // 用户操作按钮
+        document.getElementById('login-btn').addEventListener('click', showLoginModal);
+        document.getElementById('register-btn').addEventListener('click', showRegisterModal);
+        document.getElementById('logout-btn').addEventListener('click', logout);
+
+        // 模态框切换
+        document.getElementById('show-register').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('login-modal').style.display = 'none';
+            showRegisterModal();
+        });
+
+        document.getElementById('show-login').addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('register-modal').style.display = 'none';
+            showLoginModal();
+        });
+
+        // 关闭模态框
+        document.querySelectorAll('.close-modal').forEach(closeBtn => {
+            closeBtn.addEventListener('click', function() {
+                this.closest('.modal').style.display = 'none';
+            });
+        });
+
+        // 发送验证码
+        document.getElementById('send-code-btn').addEventListener('click', sendVerificationCode);
+
+        // 登录表单提交
+        document.getElementById('login-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            // 模拟登录验证
+            loginUser(email, password);
+        });
+
+        // 注册表单提交
+        document.getElementById('register-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('register-name').value;
+            const organization = document.getElementById('register-organization').value;
+            const research = document.getElementById('register-research').value;
+            const email = document.getElementById('register-email').value;
+            const password = document.getElementById('register-password').value;
+            const code = document.getElementById('verification-code').value;
+
+            // 模拟注册
+            registerUser(name, organization, research, email, password, code);
+        });
+
+        // 点击模态框外部关闭
+        window.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.style.display = 'none';
+            }
+        });
     });
 
     // 页面路由变化
@@ -997,6 +1516,202 @@
         return translations[lang]?.[key] || key;
     }
 
+    // 检查登录状态
+    function checkLoginStatus() {
+        const userData = localStorage.getItem('hp_database_user');
+        if (userData) {
+            currentUser = JSON.parse(userData);
+            document.getElementById('user-info').style.display = 'block';
+            document.getElementById('login-buttons').style.display = 'none';
+            document.getElementById('username-display').textContent = currentUser.name;
+            document.getElementById('user-avatar').textContent = currentUser.name.charAt(0).toUpperCase();
+        } else {
+            document.getElementById('user-info').style.display = 'none';
+            document.getElementById('login-buttons').style.display = 'flex';
+        }
+    }
+
+    // 显示登录模态框
+    function showLoginModal() {
+        document.getElementById('login-modal').style.display = 'flex';
+        document.getElementById('login-email').focus();
+    }
+
+    // 显示注册模态框
+    function showRegisterModal() {
+        document.getElementById('register-modal').style.display = 'flex';
+        document.getElementById('register-name').focus();
+    }
+
+    // 发送验证码
+    function sendVerificationCode() {
+        const email = document.getElementById('register-email').value;
+        if (!email) {
+            alert('请输入邮箱地址');
+            return;
+        }
+
+        // 验证邮箱格式
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('请输入有效的邮箱地址');
+            return;
+        }
+
+        const sendBtn = document.getElementById('send-code-btn');
+        sendBtn.disabled = true;
+        sendBtn.textContent = '发送中...';
+
+        // 模拟发送验证码
+        setTimeout(() => {
+            // 实际应用中这里会调用后端API发送验证码
+            alert(`验证码已发送至邮箱: ${email}\n（演示版本，实际应用中会发送真实验证码）`);
+            sendBtn.textContent = '已发送';
+
+            // 60秒后可重新发送
+            setTimeout(() => {
+                sendBtn.disabled = false;
+                sendBtn.textContent = '发送验证码';
+            }, 60000);
+        }, 1500);
+    }
+
+    // 登录用户
+    function loginUser(email, password) {
+        // 模拟登录请求
+        const loginBtn = document.querySelector('#login-form button');
+        loginBtn.disabled = true;
+        loginBtn.textContent = '登录中...';
+
+        setTimeout(() => {
+            // 检查用户是否存在
+            const users = JSON.parse(localStorage.getItem('hp_database_users') || '[]');
+            const user = users.find(u => u.email === email && u.password === password);
+
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('hp_database_user', JSON.stringify(user));
+
+                // 更新UI
+                document.getElementById('user-info').style.display = 'block';
+                document.getElementById('login-buttons').style.display = 'none';
+                document.getElementById('username-display').textContent = user.name;
+                document.getElementById('user-avatar').textContent = user.name.charAt(0).toUpperCase();
+
+                // 关闭模态框
+                document.getElementById('login-modal').style.display = 'none';
+
+                // 提示登录成功
+                alert(`欢迎回来，${user.name}！`);
+
+                // 如果是从需要登录的页面跳转过来的，现在可以继续操作
+                if (window.location.hash === '#search' || window.location.hash === '#analysis') {
+                    renderPage();
+                }
+            } else {
+                alert('邮箱或密码错误，请重试');
+            }
+
+            loginBtn.disabled = false;
+            loginBtn.textContent = '登录';
+        }, 1500);
+    }
+
+    // 注册用户
+    function registerUser(name, organization, research, email, password, code) {
+        // 验证输入
+        if (!name || !organization || !research || !email || !password || !code) {
+            alert('请填写所有必填字段');
+            return;
+        }
+
+        // 验证邮箱格式
+        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+        if (!emailRegex.test(email)) {
+            alert('请输入有效的邮箱地址');
+            return;
+        }
+
+        // 验证密码长度
+        if (password.length < 6) {
+            alert('密码长度至少为6位');
+            return;
+        }
+
+        // 验证验证码（演示中固定为123456）
+        if (code !== '123456') {
+            alert('验证码错误，请检查后重试');
+            return;
+        }
+
+        const registerBtn = document.querySelector('#register-form button');
+        registerBtn.disabled = true;
+        registerBtn.textContent = '注册中...';
+
+        setTimeout(() => {
+            // 保存用户数据
+            const users = JSON.parse(localStorage.getItem('hp_database_users')) || [];
+
+            // 检查邮箱是否已注册
+            if (users.some(u => u.email === email)) {
+                alert('该邮箱已被注册');
+                registerBtn.disabled = false;
+                registerBtn.textContent = '注册';
+                return;
+            }
+
+            const newUser = {
+                id: Date.now(),
+                name,
+                organization,
+                research,
+                email,
+                password,
+                joinDate: new Date().toISOString()
+            };
+
+            users.push(newUser);
+            localStorage.setItem('hp_database_users', JSON.stringify(users));
+
+            // 自动登录
+            currentUser = newUser;
+            localStorage.setItem('hp_database_user', JSON.stringify(newUser));
+
+            // 更新UI
+            document.getElementById('user-info').style.display = 'block';
+            document.getElementById('login-buttons').style.display = 'none';
+            document.getElementById('username-display').textContent = newUser.name;
+            document.getElementById('user-avatar').textContent = newUser.name.charAt(0).toUpperCase();
+
+            // 关闭注册模态框
+            document.getElementById('register-modal').style.display = 'none';
+
+            // 提示注册成功
+            alert(`注册成功！欢迎 ${name} 加入 HP 菌数据库平台`);
+
+            registerBtn.disabled = false;
+            registerBtn.textContent = '注册';
+        }, 1500);
+    }
+
+    // 退出登录
+    function logout() {
+        localStorage.removeItem('hp_database_user');
+        currentUser = null;
+
+        // 更新UI
+        document.getElementById('user-info').style.display = 'none';
+        document.getElementById('login-buttons').style.display = 'flex';
+
+        // 如果当前在需要登录的页面，跳转到首页
+        if (window.location.hash === '#search' || window.location.hash === '#analysis') {
+            window.location.hash = '#home';
+            renderPage();
+        }
+
+        alert('您已成功退出登录');
+    }
+
     // 页面模板函数
     function homePage() {
         return `
@@ -1013,16 +1728,36 @@
 
                 <section class="features">
                     <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-search-location"></i>
+                        </div>
                         <h2 data-key="feature1_title">${translate('feature1_title', currentLang)}</h2>
                         <p data-key="feature1_desc">${translate('feature1_desc', currentLang)}</p>
                     </div>
+
                     <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-dna"></i>
+                        </div>
                         <h2 data-key="feature2_title">${translate('feature2_title', currentLang)}</h2>
                         <p data-key="feature2_desc">${translate('feature2_desc', currentLang)}</p>
                     </div>
+
                     <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
                         <h2 data-key="feature3_title">${translate('feature3_title', currentLang)}</h2>
                         <p data-key="feature3_desc">${translate('feature3_desc', currentLang)}</p>
+                    </div>
+
+                    <div class="feature">
+                        <div class="feature-icon">
+                            <i class="fas fa-book-medical"></i>
+                        </div>
+                        <h2 data-key="feature4_title">${translate('feature4_title', currentLang)}</h2>
+                        <p data-key="feature4_desc">${translate('feature4_desc', currentLang)}</p>
+                        <a href="https://www.ncbi.nlm.nih.gov/" target="_blank" class="btn" data-key="access_ncbi">${translate('access_ncbi', currentLang)}</a>
                     </div>
                 </section>
             `;
@@ -1144,10 +1879,10 @@
                         <h2 data-key="related_literature">${translate('related_literature', currentLang)}</h2>
                         <ul class="literature-list">
                             <li>
-                                <a href="#" data-key="pubmed_link">PMID: 12345678 - vacA s1/m1 在胃癌中的表达特征</a>
+                                <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" data-key="pubmed_link">PMID: 12345678 - vacA s1/m1 在胃癌中的表达特征</a>
                             </li>
                             <li>
-                                <a href="#" data-key="pubmed_link">PMID: 23456789 - 耐药性与毒力因子的相关性研究</a>
+                                <a href="https://pubmed.ncbi.nlm.nih.gov/" target="_blank" data-key="pubmed_link">PMID: 23456789 - 耐药性与毒力因子的相关性研究</a>
                             </li>
                         </ul>
                     </div>
@@ -1215,8 +1950,8 @@
                     <h1 data-key="contact_us">${translate('contact_us', currentLang)}</h1>
 
                     <div class="contact-info">
-                        <p><strong data-key="email">${translate('email', currentLang)}:</strong> genoimage@genoimage.com</p>
-                        <p><strong data-key="address">${translate('address', currentLang)}:</strong> Rm. 27, Space 109B-113, ITC, 1/F, 5W, Science & Technlogy Ave., Shatin, N.T., HKSAR</p>
+                        <p><i class="fas fa-envelope"></i> genoimage@genoimage.com</p>
+                        <p><i class="fas fa-map-marker-alt"></i> Rm. 27, Space 109B-113, ITC, 1/F, 5W, Science & Technlogy Ave., Shatin, N.T., HKSAR</p>
                     </div>
 
                     <div class="map-placeholder">
